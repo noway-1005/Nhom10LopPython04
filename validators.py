@@ -10,6 +10,10 @@ RE_EMAIL = re.compile(r"^[\w.+-]+@[\w-]+(\.[\w-]+)+$")
 RE_SDT = re.compile(r"^(0|\+84)\d{9}$")
 RE_NGAY = re.compile(r"^(0[1-9]|[12]\d|3[01])/(0[1-9]|1[0-2])/\d{4}$")
 RE_TEN_DANG_NHAP = re.compile(r"^[A-Za-z0-9_]{3,20}$")
+RE_CHU_HOA = re.compile(r"[A-Z]")
+RE_CHU_THUONG = re.compile(r"[a-z]")
+RE_CHU_SO = re.compile(r"\d")
+RE_KY_TU_DAC_BIET = re.compile(r"[!-/:-@\[-`{-~]")      # dấu câu và ký hiệu ASCII: ! @ # $ % ^ & * ...
 
 
 def kiem_tra_email(s):
@@ -22,6 +26,23 @@ def kiem_tra_sdt(s):
 
 def kiem_tra_ten_dang_nhap(s):
     return bool(RE_TEN_DANG_NHAP.match(s or ""))
+
+
+def kiem_tra_do_manh_mat_khau(mat_khau):
+    """Trả về danh sách điều kiện còn thiếu (rỗng = mật khẩu đủ mạnh)."""
+    mk = mat_khau or ""
+    loi = []
+    if len(mk) < config.MAT_KHAU_TOI_THIEU:
+        loi.append(f"ít nhất {config.MAT_KHAU_TOI_THIEU} ký tự")
+    if not RE_CHU_HOA.search(mk):
+        loi.append("ít nhất 1 chữ in hoa (A-Z)")
+    if not RE_CHU_THUONG.search(mk):
+        loi.append("ít nhất 1 chữ thường (a-z)")
+    if not RE_CHU_SO.search(mk):
+        loi.append("ít nhất 1 chữ số (0-9)")
+    if not RE_KY_TU_DAC_BIET.search(mk):
+        loi.append("ít nhất 1 ký tự đặc biệt (ví dụ ! @ # $ %)")
+    return loi
 
 
 def kiem_tra_ma(ma, tien_to):
