@@ -1,4 +1,4 @@
-"""Điểm khởi động:  python main.py [--reset-data] [--version]
+"""Điểm khởi động:  python main.py 
 
 --reset-data : xóa kho.json hiện có (đã sao lưu) và sinh lại dữ liệu mẫu.
 """
@@ -34,6 +34,16 @@ def main(argv=None):
         return 1
     if "--version" in argv:
         print(f"{config.TEN_UNG_DUNG} - Python {sys.version.split()[0]} - {sys.platform}")
+        return 0
+    if "--reset-admin" in argv:
+        try:
+            auth = AuthManager()
+            auth.doc()
+            auth.dat_lai_admin_mac_dinh()
+        except LoiUngDung as e:
+            print(f"Không đặt lại được tài khoản admin: {e}", file=sys.stderr)
+            return 2
+        print("Đã đặt lại tài khoản quản trị: admin / Admin@123. Hãy đăng nhập và đổi mật khẩu.")
         return 0
     try:
         kho, auth = khoi_tao_du_lieu(reset="--reset-data" in argv)
