@@ -28,9 +28,9 @@ MUC_TOI_THIEU_MAC_DINH = 5
 SO_NGAY_CANH_BAO_MAC_DINH = 7
 DON_VI = ["kg", "g", "lít", "ml", "quả", "cái", "gói", "hộp", "chai"]
 LY_DO_XUAT = ["Chế biến", "Hủy bỏ (hết hạn)", "Hư hỏng", "Chuyển chi nhánh", "Khác"]
-MAT_KHAU_TOI_THIEU = 6
+MAT_KHAU_TOI_THIEU = 8   # kèm: chữ hoa, chữ thường, chữ số, ký tự đặc biệt
 PBKDF2_LAN_LAP = 100_000
-ADMIN_MAC_DINH = ("admin", "admin123")   # chỉ để khởi tạo lần đầu, hãy đổi mật khẩu sau khi đăng nhập
+ADMIN_MAC_DINH = ("admin", "Admin@123")   # chỉ để khởi tạo lần đầu, hãy đổi mật khẩu sau khi đăng nhập
 
 # ---- Phân quyền ----
 VAI_TRO_ADMIN = "Admin"
